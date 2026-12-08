@@ -1,2 +1,3 @@
+# Language bar: the HTML files are mostly embedded map data and the demo page, not source code.
 demo/** linguist-vendored
 frontend/*.html linguist-detectable=false

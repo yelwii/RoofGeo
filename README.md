@@ -6,9 +6,6 @@ Rooftop solar potential from aerial and satellite imagery. Click a building on t
 
 **Live demo:** https://yelwii.github.io/RoofGeo/
 
-![Rotterdam pilot demo: roofs coloured by yearly production](docs/img/demo-overview.png)
-![Estimate for a single roof](docs/img/demo-roof-popup.png)
-
 ## What the demo shows
 The static demo in `demo/` shows the **energy calculation pipeline** on the Rotterdam pilot: usable roof area, capacity (kWp) and yearly production (kWh) per roof. Its roof geometry comes from Dutch open data with fixed rules, **not from the segmentation models**. Segmentation results are in the comparison below.
 
@@ -75,7 +72,7 @@ Started as an independent project during my AI internship at the Republic of Tü
 ## Credits
 Building data: [© 3DBAG by tudelft3d and 3DGI](https://docs.3dbag.nl/en/copyright), licensed CC BY 4.0. The pilot data and `backend/bag3d_data.json` are derived extracts (selected buildings and attributes).
 
-Aerial imagery in the comparison figure and screenshots: Beeldmateriaal Nederland via PDOK, CC BY 4.0. Other third-party data and imagery remain under their providers' terms. Panel texture: Wikimedia Commons (CC0).
+Aerial imagery in the comparison figure and demo recording: Beeldmateriaal Nederland via PDOK, CC BY 4.0. Other third-party data and imagery remain under their providers' terms. Panel texture: Wikimedia Commons (CC0).
 
 ## License
 Copyright (c) 2026 Boran Kılınç. All rights reserved. The source is published for review and portfolio purposes only; see [LICENSE](LICENSE). Third-party data and imagery keep their own licences, listed under Credits.
