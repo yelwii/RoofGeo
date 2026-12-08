@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoofGeo · Rotterdam pilot demo</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+/* colours follow frontend/solar_map.html */
+:root{--brand:#0e9c93;--ink:#13211f;--ink-2:#4a5b58;--sun-1:#ffe9a8;--sun-2:#fdb44b;--sun-3:#f2792b;--sun-4:#d93e1c}
+html,body,#map{height:100%;margin:0}
+body{font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
+.card{background:rgba(255,255,255,.95);box-shadow:0 2px 12px rgba(0,0,0,.18);padding:12px 14px}
+#panel{position:absolute;z-index:500;top:10px;left:10px;width:300px;max-height:calc(100% - 40px);overflow:auto}
+h1{font-size:16px;margin:0 0 2px}
+.sub{color:var(--ink-2);margin:0 0 8px}
+.big{display:flex;gap:18px;margin:8px 0}
+.big b{display:block;font-size:20px;color:var(--brand)}
+.ramp{height:9px;background:linear-gradient(90deg,var(--sun-1),var(--sun-2),var(--sun-3),var(--sun-4))}
+.ends{display:flex;justify-content:space-between;color:var(--ink-2);font-size:12px}
+details{margin-top:8px}
+summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse}
+td{padding:2px 0}
+td+td{text-align:right;padding-left:14px;font-weight:600;white-space:nowrap}
+.leaflet-popup-content{margin:10px 28px 10px 12px}
+@media (max-width:640px){
+  #panel{top:auto;bottom:42px;left:8px;right:8px;width:auto;max-height:45%}
+  .big{margin:4px 0}.big b{font-size:17px}.sub{margin-bottom:4px}
+}
+</style>
+</head>
+<body>
+<div id="map" role="application" aria-label="Map of rooftop solar potential in the Rotterdam pilot area"></div>
+
+<div id="panel" class="card">
+  <h1>RoofGeo · Rotterdam pilot</h1>
+  <p class="sub">Click a roof to see its estimate.</p>
+  <div class="big">
+    <div><b id="count">…</b>roofs</div>
+    <div><b id="mwh">…</b>MWh per year</div>
+  </div>
+  <div>Yearly production per roof (kWh, log scale)</div>
+  <div class="ramp"></div>
+  <div class="ends"><span id="min"></span><span id="max"></span></div>
+  <details>
+    <summary>How accurate is this?</summary>
+    <p>Roof geometry in this demo comes from Dutch open data (rule-based), not model predictions. See <a href="https://github.com/yelwii/RoofGeo#why-outline-assisted">segmentation results in README</a>.</p>
+    <p>The segmentation model reaches an IoU of about <b>0.63</b> from imagery alone and about <b>0.87</b> when given the building outline, on a <b>Dutch</b> validation set. The 0.87 figure is <b>optimistic</b>: the reference masks are derived from the same outlines the model receives, and validation windows can overlap training imagery. Accuracy in Türkiye has <b>not been measured yet</b>.</p>
+  </details>
+  <details>
+    <summary>Assumptions</summary>
+    <p>Residential building type. Shading by neighbouring buildings is not modelled. Estimates only.</p>
+  </details>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+const STOPS = [[255,233,168],[253,180,75],[242,121,43],[217,62,28]];   // same ramp as the app
+const num = (v, d = 0) => v.toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
+
+const map = L.map('map', {preferCanvas: true, zoomControl: false}).setView([51.92, 4.4825], 16);
+L.control.zoom({position: 'topright'}).addTo(map);
+const aerial = L.tileLayer('https://service.pdok.nl/hwh/luchtfotorgb/wmts/v1_0/Actueel_orthoHR/EPSG:3857/{z}/{x}/{y}.jpeg', {
+  maxZoom: 21,
+  attribution: 'Imagery: <a href="https://www.beeldmateriaal.nl">Beeldmateriaal Nederland</a> via PDOK, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>'
+}).addTo(map);
+const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 21, maxNativeZoom: 19,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+});
+L.control.layers({'Aerial photo': aerial, 'OpenStreetMap': osm}).addTo(map);
+map.attributionControl.addAttribution('Roofs: AHN, PDOK, BAG · <a href="https://docs.3dbag.nl/en/copyright">&copy; 3DBAG by tudelft3d and 3DGI</a>');
+
+Promise.all(['data/summary.json', 'data/roofs.geojson'].map(u =>
+  fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); })
+)).then(([sum, roofs]) => {
+  const kwh = roofs.features.map(f => f.properties.annual_kwh);
+  const lo = Math.log(Math.min(...kwh)), hi = Math.log(Math.max(...kwh));
+  const colour = k => {
+    const s = (Math.log(k) - lo) / (hi - lo) * (STOPS.length - 1), i = Math.floor(s), f = s - i;
+    const a = STOPS[i], b = STOPS[Math.min(i + 1, STOPS.length - 1)];
+    return 'rgb(' + a.map((v, j) => Math.round(v + (b[j] - v) * f)).join(',') + ')';
+  };
+
+  const popup = p => {
+    const rows = [
+      ['Usable roof area', num(p.usable_area_m2) + ' m²'],
+      ['Capacity', num(p.kwp, 1) + ' kWp'],
+      ['Yearly production', num(p.annual_kwh) + ' kWh']
+    ];
+    return '<table>' + rows.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('') + '</table>';
+  };
+
+  const layer = L.geoJSON(roofs, {
+    style: f => ({weight: .5, color: '#7a3a10', fillOpacity: .65, fillColor: colour(f.properties.annual_kwh)}),
+    onEachFeature: (f, l) => l.bindPopup(() => popup(f.properties))
+  }).addTo(map);
+  map.fitBounds(layer.getBounds());
+
+  document.getElementById('count').textContent = num(sum.roof_count);
+  document.getElementById('mwh').textContent = num(sum.total_annual_mwh);
+  document.getElementById('min').textContent = num(Math.min(...kwh));
+  document.getElementById('max').textContent = num(Math.max(...kwh));
+}).catch(e => {
+  document.querySelector('.sub').textContent = 'Could not load the demo data: ' + e.message;
+});
+</script>
+</body>
+</html>
