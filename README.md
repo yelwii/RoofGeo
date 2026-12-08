@@ -2,7 +2,7 @@
 
 Rooftop solar potential from aerial and satellite imagery. Click a building on the map: the system segments the roof and estimates installable capacity, yearly production and a financial analysis (NPV, IRR, LCOE).
 
-<!-- TODO: record docs/img/demo.gif, then uncomment: ![RoofGeo demo](docs/img/demo.gif) -->
+![RoofGeo demo](docs/img/demo.gif)
 
 **Live demo:** https://yelwii.github.io/RoofGeo/
 
