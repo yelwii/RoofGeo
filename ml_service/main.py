@@ -279,7 +279,7 @@ def _maske_poligonu(pred_bin: np.ndarray, transform: Affine, to_wgs):
 
     NEDEN gerekli (2026-09-15, kullanicinin bulgusu): footprint (TKGM/OSM)
     yoksa frontend eskiden `parsel_poligon=None` oldugu icin haritada alani
-    temsil eden SOYUT bir daire ciziyordu (bkz. gunes_harita.html >
+    temsil eden SOYUT bir daire ciziyordu (bkz. solar_map.html >
     mlTahminGoster). Kullanici bunu "model dairesel bir cati mi buluyor"
     diye yorumladi -- aslinda daire sadece bir GOSTERGECTI, modelin gercek
     tahmini HER ZAMAN pikselli/dairesel-olmayan bir maskeydi, sadece haritada
@@ -365,7 +365,7 @@ def _fetch_esri(minlon, minlat, maxlon, maxlat, px: int):
     istekte yaristirilir, en DETAYLI (PNG'ye en buyuk sikisan) kazanir --
     tipki DUSUK_KALITE_ESIK_BAYT esiginde kullanilan mantik. Duzgun/kalici
     cozum: Turkiye'nin resmi HGM ATLAS goruntusune gecmek (bkz.
-    backend/parametreler.json > basemap.hgm, apikey gerekiyor,
+    backend/parameters.json > basemap.hgm, apikey gerekiyor,
     api.harita.gov.tr'den kurum tarafindan alinmali)."""
     def _canli_getir():
         r = requests.get(ESRI_EXPORT_URL, params={

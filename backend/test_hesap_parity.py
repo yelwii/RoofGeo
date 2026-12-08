@@ -1,10 +1,10 @@
 """
-Hesap motoru parite testi — Python (hesap.py) ile gunes_harita.html'in JS motoru
+Hesap motoru parite testi — Python (hesap.py) ile solar_map.html'in JS motoru
 AYNI sonucu vermeli. Frontend/backend izolasyonu bu testi gecmeden yapilmamali:
 sayilar degisirse kullanici icin yanlis rakam demektir.
 
-Calistirma (proje kokunde, backend/ degil): python3 backend/test_hesap_parity.py
-Onkosul: node kurulu, ../parity_test.js ve ../bag3d_data.json mevcut.
+Calistirma (proje kokunde): python backend/test_hesap_parity.py
+Onkosul: node kurulu. Cati ornekleri bag3d_data.json'da (3DBAG'den turetilmis, CC BY 4.0).
 """
 import json
 import subprocess
@@ -20,8 +20,9 @@ TOLERANS = 0.001  # %0.1 — kalan fark yalnizca basit_geri'nin 1-ondalik yuvarl
 
 
 def main():
-    subprocess.run(["node", "parity_test.js"], cwd=KOK, check=True)
-    js = json.load(open("/tmp/parity_js.json"))
+    betik = os.path.join(KOK, "backend", "parity_test.js")
+    js = json.loads(subprocess.run(["node", betik], capture_output=True, check=True,
+                                   encoding="utf-8").stdout)
     cfg = parametreler()
     KUR = 48.0
 

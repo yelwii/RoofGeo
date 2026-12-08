@@ -90,7 +90,7 @@ def analiz(istek: AnalizIstegi):
 # ---- TKGM proxy (sunucu tarafı; tarayıcı CORS'unu aşar) ----
 def _tkgm_acik(cfg):
     if not cfg.get("tkgm", {}).get("aktif"):
-        raise HTTPException(status_code=503, detail="TKGM sorgusu kapalı (parametreler.json).")
+        raise HTTPException(status_code=503, detail="TKGM sorgusu kapalı (parameters.json).")
 
 
 @app.get("/idari/il", tags=["tkgm"])
@@ -143,7 +143,7 @@ def parsel_adres(mahalleId: str = Query(...), ada: str = Query(...), parsel: str
 # NEDEN: Kurum ağı dış tile sunucularını (ör. arcgisonline) tarayıcıdan bloklayabilir;
 # harita siyah kalır. Tile'ı SUNUCUDAN çekip tarayıcıya iletiriz. Böylece kurum ağının
 # erişebildiği resmi kaynak (HGM/TÜCBS/TKGM) veya Esri, güvenlik politikasına takılmadan gelir.
-# Upstream şablonları parametreler.json > basemap.upstreamlar içinde ({z}/{x}/{y}).
+# Upstream şablonları parameters.json > basemap.upstreamlar içinde ({z}/{x}/{y}).
 _TILE_CACHE: dict = {}          # basit bellek-içi önbellek (anahtar -> (bytes, content_type))
 _TILE_CACHE_MAX = 4000
 
@@ -159,7 +159,7 @@ def altlik(z: int, x: int, y: int, k: str = Query("uydu")):
         # HGM gibi anahtar/adres henüz doldurulmamış kaynak
         raise HTTPException(status_code=503,
             detail=f"'{k}' altlık adresi tanımlı değil. api.harita.gov.tr'den alınan HGM ATLAS "
-                   f"tile adresini + apikey'i backend/parametreler.json > basemap içine yazın.")
+                   f"tile adresini + apikey'i backend/parameters.json > basemap içine yazın.")
     ck = (k, z, x, y)
     hit = _TILE_CACHE.get(ck)
     if hit:

@@ -1,7 +1,7 @@
 """
 Parametre (config) yükleyici.
 
-Tüm hesap parametreleri backend/parametreler.json içinde tutulur — TEK doğru
+Tüm hesap parametreleri backend/parameters.json içinde tutulur — TEK doğru
 kaynak. Fiyat/tarife değişince yalnızca o dosya güncellenir; kod değişmez.
 Frontend de bu dosyayı /config uç noktasından çekebilir (böylece iki yerde
 parametre tutmak gerekmez).
@@ -11,16 +11,16 @@ import json
 import os
 import threading
 
-# parametreler.json, backend/ kökünde (bu dosyanın iki üst klasörü)
+# parameters.json, backend/ kökünde (bu dosyanın iki üst klasörü)
 _KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-_YOL = os.path.join(_KOK, "parametreler.json")
+_YOL = os.path.join(_KOK, "parameters.json")
 
 _kilit = threading.Lock()
 _cache = {"mtime": None, "veri": None}
 
 
 def parametreler() -> dict:
-    """parametreler.json'u döndürür. Dosya diskte değişmişse otomatik yeniden okur
+    """parameters.json'u döndürür. Dosya diskte değişmişse otomatik yeniden okur
     (sunucuyu yeniden başlatmadan fiyat güncellemek için)."""
     with _kilit:
         try:

@@ -1,5 +1,10 @@
 # Çatı Üstü GES: Üretim ve Maliyet/Getiri Hesaplama Metodolojisi
 
+> **Summary (the document below is in Turkish).** This is the design reference for estimating rooftop PV output and economics, from usable roof area to system size, energy yield, self-consumption, payback, NPV, IRR and LCOE.
+> It also summarises the Turkish netting and licensing rules as understood in 2026 and lists its sources.
+> It describes the intended method, and not every step is implemented: for example, the code has no PostGIS stage, no YOLOv8 model and no hourly netting simulation.
+> The values the application actually uses are in `backend/parameters.json`.
+
 **Amaç:** Segmentasyon + PostGIS ile bulunan kullanılabilir çatı alanından başlayarak; sistem boyutu, günlük/aylık/yıllık üretim, öz tüketim/şebeke satışı, geri ödeme süresi, NPV, IRR ve LCOE'ye kadar mülk sahibinin soracağı tüm soruları cevaplayacak uçtan uca, kaynaklı bir hesap zinciri.
 
 **Kaynaklar:** Bu belge, yüklenen 5 akademik/teknik kaynak (bkz. §11) ile PVGIS (JRC) resmi metodolojisi ve Türkiye'nin güncel (2026) mevzuat/tarife verilerinin sentezidir. Sayısal varsayılanlar (§6) kaynaklıdır; parasal/mevzuat değerleri zamanla değiştiği için kod tarafında **sabit yazılmamalı**, güncellenebilir parametre olarak tutulmalıdır.

@@ -1,8 +1,8 @@
 """
 Hesap motoru — çatı GES üretim / tasarruf / geri ödeme + tam finansal analiz.
 
-Frontend (gunes_harita.html) ile BİRE BİR aynı metodoloji. Ayrıntı ve kaynaklar:
-  ../maliyet_modeli.md  ve  ../catigeshesaplamametodolojisi.md
+Frontend (solar_map.html) ile BİRE BİR aynı metodoloji. Ayrıntı ve kaynaklar:
+  ../docs/cost-model.md  ve  ../docs/rooftop-pv-methodology.md
 
 İki katman:
   hesapla_bina()  -> hafif: üretim, yıl-1 tasarruf, basit geri ödeme, öz yeterlilik
@@ -12,10 +12,10 @@ Frontend (gunes_harita.html) ile BİRE BİR aynı metodoloji. Ayrıntı ve kayna
 
 Durumsuz (stateless) — global durum yok, yatay ölçeklenir.
 
-Çatı-düzlemi bazlı üretim (pvgis_tablo.js taşıması): `cati` verilirse (bkz.
+Çatı-düzlemi bazlı üretim (pvgis_table.js taşıması): `cati` verilirse (bkz.
 _net_verim_bina), her düzlemin gerçek eğim/azimutuna göre PVGIS tablosundan
 okunan verim kullanılır; verilmezse (veya tablo yoksa) düz varsayılan verim
-kullanılır — eskiden yalnızca gunes_harita.html'in JS'inde vardı, izolasyon
+kullanılır — eskiden yalnızca solar_map.html'in JS'inde vardı, izolasyon
 için buraya (backend) birebir taşındı.
 """
 from __future__ import annotations
@@ -25,17 +25,17 @@ import threading
 from typing import Optional
 
 
-# ---------- pvgis_tablo.js (eğim×yön verim tablosu) ----------
+# ---------- pvgis_table.js (eğim×yön verim tablosu) ----------
 _TABLO_YOLU = os.path.join(
     os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
-    "pvgis_tablo.js",
+    "frontend", "pvgis_table.js",
 )
 _tablo_kilit = threading.Lock()
 _tablo_cache = {"veri": None, "denendi": False}
 
 
 def pvgis_tablosu() -> Optional[dict]:
-    """pvgis_tablo.js'i ('window.GES_PVGIS_TABLO={...};') ayrıştırıp döndürür.
+    """pvgis_table.js'i ('window.GES_PVGIS_TABLO={...};') ayrıştırıp döndürür.
     Dosya yoksa None (çağıran düz varsayılana düşer)."""
     with _tablo_kilit:
         if not _tablo_cache["denendi"]:
@@ -51,7 +51,7 @@ def pvgis_tablosu() -> Optional[dict]:
 
 
 def _tablo_oku(T: dict, tilt: float, az: float) -> float:
-    """gunes_harita.html:tabloOku ile birebir aynı mantık (grid'e en yakın hücre)."""
+    """solar_map.html:tabloOku ile birebir aynı mantık (grid'e en yakın hücre)."""
     ts, zs = T.get("tilt_step", 10), T.get("az_step", 30)
     t = max(0, min(T.get("tilt_max", 60), round(tilt / ts) * ts))
     z = (round(az / zs) * zs) % 360
@@ -62,7 +62,7 @@ def _tablo_oku(T: dict, tilt: float, az: float) -> float:
 
 
 def _net_verim_bina(cati: Optional[list], net_verim_duz: float) -> float:
-    """gunes_harita.html:netVerimBina ile birebir aynı mantık.
+    """solar_map.html:netVerimBina ile birebir aynı mantık.
     cati = [duz_oran, [[egim, azimut, alan_m2], ...]] (bkz. build_3dbag_data.py).
     Düz kısım PVGIS optimal verimi, eğik düzlemler kendi eğim/azimutlarının
     tablo değerini (alan-ağırlıklı ortalama) kullanır."""
@@ -90,7 +90,7 @@ def maliyet_kwp(kwp: float, kur: float, kademeler: list) -> float:
 
 def _uretim(kwp: float, cfg: dict, cati: Optional[list] = None) -> float:
     U = cfg["uretim"]
-    # gunes_harita.html'in canlı PVGIS override'ı (netVerim()._net_override) ile aynı fikir:
+    # solar_map.html'in canlı PVGIS override'ı (netVerim()._net_override) ile aynı fikir:
     # pilot merkezi için gerçek PVGIS-optimal (NET) verim varsa jenerik config varsayılanı
     # yerine onu kullan — tablo zaten bu değeri taşıyor (build_pvgis_table.py'nin "opt"'u),
     # ayrı bir canlı çağrı gerekmiyor.
@@ -168,7 +168,7 @@ def detayli_analiz(kwp: float, tip_key: str, cfg: dict, kur: float,
     T = _tip(cfg, tip_key)
     fin = cfg["finansal"]
     # Mesken lisans sınırı (25 kW) yalnızca BİLGİ AMAÇLI bir uyarı; gücü kırpmaz
-    # (gunes_harita.html:detayliHesap ile birebir — "lisansUyari" hesaba katılmaz).
+    # (solar_map.html:detayliHesap ile birebir — "lisansUyari" hesaba katılmaz).
     lisans_uyari = (fin.get("azami_kwp_mesken")
                     if tip_key == "konut" and fin.get("azami_kwp_mesken") and kwp > fin["azami_kwp_mesken"]
                     else None)

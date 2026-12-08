@@ -1,10 +1,15 @@
 # Güneş Enerjisi Maliyet ve Geri Ödeme Modeli
+
+> **Summary (the document below is in Turkish).** This is the first version (August 2026) of the cost and payback model for grid-connected rooftop PV.
+> It covers tiered installation cost, electricity tariffs by building type, self-consumption versus export, and the payback formula.
+> It is an early specification, and some figures have since changed in the code.
+> The values the application actually uses are in `backend/parameters.json`.
 ### Çatı Bazlı GES Potansiyel Haritası — hesap altyapısı
 
 **Sürüm:** v1 · **Tarih:** Ağustos 2026 · **Kapsam:** On-grid (şebeke bağlantılı) çatı GES ana model; off-grid/akü opsiyonel senaryo.
 **Kur referansı:** 1 USD ≈ 48 TL (Ağu 2026).
 
-> Bu dosya hem araştırma çıktısıdır hem de `gunes_harita.html` içindeki hesap motorunun
+> Bu dosya hem araştırma çıktısıdır hem de `solar_map.html` içindeki hesap motorunun
 > yazılacağı spesifikasyondur. Sayılar aralık olarak verilmiş kaynaklardan orta değer seçilerek
 > parametreleştirilmiştir; hepsi tek yerden (aşağıdaki tablo) değiştirilebilir.
 
@@ -109,7 +114,7 @@ Tüketim, bina tipi ve alanına göre m² başına tipik katsayılarla tahmin ed
 `Karşılama oranı = yıllık_üretim / yıllık_tüketim` → "%X'ini güneşten karşılar" çıktısı buradan gelir
 (%100 üstü = fazla üretim, şebekeye verilir).
 
-> Not: `gunes_harita.html` şu an sadece çatı **alanını** biliyor, kat sayısını değil. Tüketim tahmini
+> Not: `solar_map.html` şu an sadece çatı **alanını** biliyor, kat sayısını değil. Tüketim tahmini
 > için taban alanı × tahmini kat (varsayılan 3) × katsayı kullanılır; DSM gelince kat/yükseklik gerçek
 > veriyle değişir.
 

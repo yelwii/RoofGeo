@@ -14,7 +14,7 @@ uyumlu, okunması ve devralınması kolay, otomatik API dokümanı üreten bir �
 Sistem dört bağımsız katmana ayrılır. Ayrım, hem bakımı hem de ileride
 ölçeklenmeyi mümkün kılar:
 
-1. **Statik önyüz (frontend).** `gunes_harita.html` + `parametreler.js`. Harita,
+1. **Statik önyüz (frontend).** `solar_map.html` + `parameters.js`. Harita,
    arayüz, etkileşim. Sunucu durumu tutmaz; bir CDN'den milyonlarca kullanıcıya
    ucuza dağıtılabilir.
 2. **Hesap servisi (bu backend, `/hesapla`).** kWp + bina tipi → üretim,
@@ -27,7 +27,7 @@ Sistem dört bağımsız katmana ayrılır. Ayrım, hem bakımı hem de ileride
    tarayıcı bu servislere doğrudan gidince CORS'a takılır ve kurum ağı /
    yetkilendirme yönetilemez. Sunucu-sunucu çağrıda bu sorunlar yoktur; ayrıca
    önbellek buraya konur (dış servisler az yüklenir).
-4. **Config (tek doğru kaynak, `parametreler.json`).** Tüm fiyat/tarife/üretim
+4. **Config (tek doğru kaynak, `parameters.json`).** Tüm fiyat/tarife/üretim
    parametreleri burada. Fiyat değişince yalnızca bu dosya güncellenir; kod
    değişmez, sunucu yeniden başlatılmaz (dosya değişince otomatik yeniden okunur).
    Frontend de `/config` uç noktasından bunu çekebilir → parametre iki yerde
@@ -82,7 +82,7 @@ Tarayıcıda: `http://localhost:8000/docs`
 
 ## Frontend'i backend'e bağlama
 
-`parametreler.js` içine bir `backend` adresi eklendiğinde önyüz; parsel/ilçe/
+`parameters.js` içine bir `backend` adresi eklendiğinde önyüz; parsel/ilçe/
 mahalle sorgularını ve döviz/parametreleri backend üzerinden yapacak şekilde
 tasarlandı (adres boşsa mevcut haliyle tek başına da çalışır). Bağlama adımı
 küçük ve bir sonraki iş kalemidir.
@@ -121,4 +121,4 @@ her adım yalnızca daha çok kullanıcıya hazır hale getirir.
 
 ---
 
-*Parametrelerin gerekçesi ve kaynakları: `../maliyet_modeli.md`*
+*Parametrelerin gerekçesi ve kaynakları: `../docs/cost-model.md`*

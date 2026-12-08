@@ -14,7 +14,7 @@ window.GES_CONFIG = {
     varsayilan: 48.0,
     // NOT: bu deger artik sadece dokumantasyon icin -- gercek istek TARAYICIDAN
     // DEGIL, backend/app/kur.py uzerinden (CORS'suz, onbellekli) yapiliyor, bkz.
-    // gunes_harita.html'deki kur-canli IIFE + backend/parametreler.json > kur.kaynak_api
+    // solar_map.html'deki kur-canli IIFE + backend/parameters.json > kur.kaynak_api
     // (asil kullanilan deger ORADA). frankfurter.app 2026-09'da frankfurter.dev'e
     // tasindi (301 redirect) -- burada guncel adres tutuluyor ki karisiklik olmasin.
     kaynak_api: "https://api.frankfurter.dev/v1/latest?from=USD&to=TRY", // ECB verisi, ücretsiz, anahtarsız
@@ -95,7 +95,7 @@ window.GES_CONFIG = {
   // Backend çalışıyorsa buraya adresini yaz -> parsel/ilçe/mahalle sorguları backend
   // üzerinden gider (CORS derdi biter, TKGM sunucudan çekilir).
   backend: {
-    // Hesap motoru artık BURADA (backend/app/hesap.py) — gunes_harita.html'in yerel JS
+    // Hesap motoru artık BURADA (backend/app/hesap.py) — solar_map.html'in yerel JS
     // hesabı (uretimHesap/hesaplaBina/detayliHesap) yalnızca backend çalışmıyorsa/
     // erişilemiyorsa devreye giren YEDEK yoldur (bkz. backendTopluHesapla/backendDetayliHesap).
     // Backend'i başlat: cd backend && uvicorn app.main:app --reload
@@ -108,7 +108,7 @@ window.GES_CONFIG = {
   // (ör. arcgisonline) bloklarsa harita SİYAH kalır, sadece bina maskeleri görünür.
   // "proxy" katmanları backend üzerinden gelir: backend.url dolu + backend çalışıyorsa
   // tile'ı SUNUCU çeker (kurum ağının erişebildiği resmi kaynak).
-  // Gerçek tile adresi + HGM ATLAS apikey'i backend/parametreler.json > basemap içindedir.
+  // Gerçek tile adresi + HGM ATLAS apikey'i backend/parameters.json > basemap içindedir.
   // HGM resmi altlık için: api.harita.gov.tr'den kurum apikey'i alınır, "hgm" upstream'i
   // ve basemap.apikey doldurulur; buradaki proxy:"hgm" seçeneği otomatik çalışır.
   basemap: {

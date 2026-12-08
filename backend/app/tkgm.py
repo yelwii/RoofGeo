@@ -6,7 +6,7 @@ Tarayıcı file:// veya farklı origin'den TKGM'ye gidince CORS'a takılır; sun
 sunucu çağrıda böyle bir kısıt yoktur. Ayrıca kurum ağı erişimi, hız sınırı ve
 gelecekte yetkilendirme tek noktada (burada) yönetilir.
 
-Not: Uç nokta adresleri parametreler.json > tkgm içinde. Kurum kendi iç
+Not: Uç nokta adresleri parameters.json > tkgm içinde. Kurum kendi iç
 servisini kullanacaksa yalnızca o adresleri değiştirir.
 """
 from __future__ import annotations
