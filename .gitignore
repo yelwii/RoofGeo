@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.DS_Store
+venv/
+.env
+*.pt
+*.npz
+*.tif
+*.tiff
+*.jsonl
+*.tar
+areas/
+*_log*.txt

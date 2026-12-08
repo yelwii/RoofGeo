@@ -1,0 +1,69 @@
+{
+  "surum": "1.1",
+  "guncelleme": "2026-08-21",
+  "kur": {
+    "varsayilan": 48.0,
+    "kaynak_api": "https://api.frankfurter.dev/v1/latest?from=USD&to=TRY",
+    "onbellek_saniye": 3600
+  },
+  "maliyet_kademeleri": [
+    { "max_kwp": 10,   "donanim_usd": 330, "yerel_tl": 12300 },
+    { "max_kwp": 50,   "donanim_usd": 290, "yerel_tl": 10100 },
+    { "max_kwp": 250,  "donanim_usd": 255, "yerel_tl": 8800 },
+    { "max_kwp": 1e9,  "donanim_usd": 230, "yerel_tl": 7900 }
+  ],
+  "bina_tipleri": {
+    "konut":  { "ad": "Konut",  "tarife_tl_kwh": 2.90, "eszamanlilik": 1.00, "tuketim_kwh_m2": 50 },
+    "ticari": { "ad": "Ticari", "tarife_tl_kwh": 5.10, "eszamanlilik": 0.75, "tuketim_kwh_m2": 120 },
+    "sanayi": { "ad": "Sanayi", "tarife_tl_kwh": 4.48, "eszamanlilik": 0.85, "tuketim_kwh_m2": 180 }
+  },
+  "varsayilan_bina_tipi": "konut",
+  "sebekeye_satis_tl_kwh": 2.00,
+  "uretim": {
+    "ozgul_verim_kwh_kwp": 1400,
+    "performans_orani": 0.80,
+    "egim_azimut_carpani": 1.00
+  },
+  "panel": {
+    "m2_per_kwp": 6.5,
+    "kullanilabilir_oran": 0.70
+  },
+  "finansal": {
+    "omur_yil": 25,
+    "degradasyon_ilk_yil": 0.02,
+    "degradasyon_yillik": 0.005,
+    "iskonto_orani_reel": 0.08,
+    "elektrik_artis_reel": 0.02,
+    "om_orani_yillik": 0.01,
+    "invertor_degisim_yil": 12,
+    "invertor_maliyet_orani": 0.12,
+    "azami_kwp_mesken": 25
+  },
+  "emisyon_faktoru_kg_kwh": 0.442,
+  "varsayilan_kat_sayisi": 3,
+  "tkgm": {
+    "aktif": true,
+    "il_api": "https://cbsapi.tkgm.gov.tr/megsiswebapi.v3.1/api/idariYapi/ilListe",
+    "ilce_api": "https://cbsapi.tkgm.gov.tr/megsiswebapi.v3.1/api/idariYapi/ilceListe/{ilId}",
+    "mahalle_api": "https://cbsapi.tkgm.gov.tr/megsiswebapi.v3.1/api/idariYapi/mahalleListe/{ilceId}",
+    "parsel_no_api": "https://cbsapi.tkgm.gov.tr/megsiswebapi.v3.1/api/parsel/{mahalleId}/{ada}/{parsel}",
+    "parsel_koordinat_api": "https://cbsapi.tkgm.gov.tr/megsiswebapi.v3.1/api/parsel/{lat}/{lon}"
+  },
+  "pvgis": {
+    "aktif": true,
+    "api": "https://re.jrc.ec.europa.eu/api/v5_2/PVcalc"
+  },
+  "ml_servisi": {
+    "aktif": true,
+    "api": "http://localhost:8001/tahmin"
+  },
+  "basemap": {
+    "apikey": "",
+    "apikey_header": "",
+    "upstreamlar": {
+      "uydu": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      "harita": "https://a.tile.openstreetmap.org/{z}/{x}/{y}.png",
+      "hgm": ""
+    }
+  }
+}

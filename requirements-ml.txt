@@ -1,0 +1,14 @@
+# Maske cikarim + model egitim pipeline'i icin bagimliliklar.
+# Kurulum: pip install -r requirements-ml.txt
+# (CUDA'li makinede torch, PyPI'nin CUDA wheel'ini otomatik secer; sorun
+# olursa https://pytorch.org/get-started/locally/ 'daki komutu kullan.)
+torch
+torchvision
+segmentation-models-pytorch
+rasterio
+shapely
+pyproj
+scipy
+Pillow
+numpy
+requests

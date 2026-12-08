@@ -1,0 +1,15 @@
+# Cati ML cikarim servisi -- bilerek ana backend/requirements.txt'ten AYRI (agir
+# bagimliliklar, bkz. ml_service/main.py docstring). CUDA'li torch icin:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+fastapi
+uvicorn
+torch
+torchvision
+segmentation-models-pytorch
+rasterio
+shapely
+pyproj
+scipy
+Pillow
+numpy
+requests
